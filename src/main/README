@@ -1,0 +1,87 @@
+===========================================================
+    MEMORIA TÉCNICA - PROYECTO LAMPREAS VIOLETA
+===========================================================
+
+1. NUEVAS CLASES AÑADIDAS
+-------------------------
+Para ampliar la funcionalidad del sistema original, se han creado:
+- model.Comercial y model.Repartidor: Clases de modelo para gestionar
+  la información de los agentes de venta y la logística.
+- dao.ComercialDAO y dao.RepartidorDAO: Clases encargadas de la
+  persistencia en base de datos (JDBC), siguiendo la estructura y
+  estilo de los DAOs originales del proyecto (como ClienteDAO).
+
+2. INTEGRACIÓN Y FLUJO DE DATOS
+-------------------------------
+Las nuevas clases interactúan con el núcleo del sistema de la siguiente forma:
+- Ampliación de AppData: Se ha modificado la clase AppData para que actúe
+  como contenedor global, integrando las nuevas listas de comerciales
+  y repartidores junto a los clientes y pedidos existentes.
+- Interfaz de Usuario: Se han añadido nuevos casos al switch de la clase
+  DemoRelaciones para permitir la entrada de datos de estas entidades
+  desde la consola.
+- Persistencia Dual: Los datos fluyen desde la BD PostgreSQL (vía DAOs)
+  hacia el objeto AppData, que finalmente es procesado por la librería
+  Jackson para generar el archivo de exportación.
+
+3. EXPORTACIÓN JSON
+-------------------
+- Se utiliza Jackson Databind para transformar el estado actual de la
+  aplicación en el archivo 'lampreasvioleta_export.json'.
+- La exportación se basa en el proceso de serialización de objetos.
+  El ObjectMapper de Jackson realiza una introspección de la clase contenedora
+  AppData, mapeando sus atributos y colecciones a una estructura de nodos JSON.
+- Se ha corregido la compatibilidad con tipos LocalDate para asegurar
+  que las fechas de los pedidos se exporten correctamente. Dentro de
+  la clase Pedido se ha puesto public String getFecha() en vez de LocalDate.
+===========================================================
+
+
+
+4. SENTENCIAS SQL USADAS
+-------------------------
+
+CREATE TABLE comercial (
+    id INT PRIMARY KEY,
+    nombre VARCHAR(100),
+    comision DECIMAL(5,2)
+);
+
+CREATE TABLE repartidor (
+    id INT PRIMARY KEY,
+    nombre VARCHAR(100),
+    vehiculo VARCHAR(50)
+);
+
+
+
+
+
+-- 1. CLIENTES
+INSERT INTO cliente (id, nombre, email) VALUES (1, 'Taberna O Pazo', 'contacto@opazo.com');
+INSERT INTO cliente (id, nombre, email) VALUES (2, 'Supermercado Central', 'compras@central.es');
+
+-- 2. DETALLES CLIENTE (1:1 con cliente)
+INSERT INTO detalle_cliente (id, direccion, telefono, notas)
+VALUES (1, 'Rúa Nova 4, Vigo', '986112233', 'Llamar antes de llegar');
+
+-- 3. PRODUCTOS
+INSERT INTO producto (id, nombre, precio) VALUES (10, 'Lamprea Rellena', 55.00);
+INSERT INTO producto (id, nombre, precio) VALUES (20, 'Vino Albariño Casa', 12.00);
+
+-- 4. COMERCIALES (Tus nuevas entidades)
+INSERT INTO comercial (id, nombre, comision) VALUES (1, 'Ana Comercial', 15.0);
+INSERT INTO comercial (id, nombre, comision) VALUES (2, 'Carlos Ventas', 12.5);
+
+-- 5. REPARTIDORES (Tus nuevas entidades)
+INSERT INTO repartidor (id, nombre, vehiculo) VALUES (1, 'Juan Express', 'Coche Eléctrico');
+INSERT INTO repartidor (id, nombre, vehiculo) VALUES (2, 'Marta Logística', 'Furgoneta Frigorífica');
+
+-- 6. PEDIDOS (N:1 con cliente)
+INSERT INTO pedido (id, cliente_id, fecha) VALUES (1001, 1, '2024-05-22');
+INSERT INTO pedido (id, cliente_id, fecha) VALUES (1002, 2, '2024-05-23');
+
+-- 7. DETALLES PEDIDO (N:M entre pedido y producto)
+INSERT INTO detalle_pedido (pedido_id, producto_id, cantidad, precio_unit) VALUES (1001, 10, 2, 55.00);
+INSERT INTO detalle_pedido (1001, 20, 3, 12.00);
+INSERT INTO detalle_pedido (1002, 10, 1, 55.00);

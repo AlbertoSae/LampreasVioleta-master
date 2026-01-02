@@ -1,0 +1,125 @@
+{
+  "clientes" : [ {
+    "id" : 1,
+    "nombre" : "Taberna O Pazo",
+    "email" : "contacto@opazo.com",
+    "detalle" : null,
+    "pedidos" : [ ]
+  }, {
+    "id" : 2,
+    "nombre" : "Pescadería do Miño",
+    "email" : "ventas@domino.es",
+    "detalle" : null,
+    "pedidos" : [ ]
+  }, {
+    "id" : 3,
+    "nombre" : "Restaurante Arbo",
+    "email" : "reservas@arbo.com",
+    "detalle" : null,
+    "pedidos" : [ ]
+  }, {
+    "id" : 4,
+    "nombre" : "Hotel Rías Baixas",
+    "email" : "recepcion@rias.com",
+    "detalle" : null,
+    "pedidos" : [ ]
+  } ],
+  "detallesCliente" : [ ],
+  "productos" : [ {
+    "id" : 10,
+    "nombre" : "Lamprea Rellena",
+    "precio" : 55.0
+  }, {
+    "id" : 20,
+    "nombre" : "Vino Albariño Casa",
+    "precio" : 12.0
+  } ],
+  "pedidos" : [ {
+    "id" : 1001,
+    "clienteId" : 1,
+    "fecha" : "2024-05-22",
+    "lineas" : [ ],
+    "total" : 0.0
+  }, {
+    "id" : 1002,
+    "clienteId" : 2,
+    "fecha" : "2024-05-24",
+    "lineas" : [ ],
+    "total" : 0.0
+  }, {
+    "id" : 1003,
+    "clienteId" : 3,
+    "fecha" : "2024-05-25",
+    "lineas" : [ ],
+    "total" : 0.0
+  }, {
+    "id" : 1004,
+    "clienteId" : 4,
+    "fecha" : "2024-05-26",
+    "lineas" : [ ],
+    "total" : 0.0
+  } ],
+  "detallesPedido" : [ {
+    "pedidoId" : 1001,
+    "productoId" : 10,
+    "cantidad" : 2,
+    "precioUnit" : 55.0,
+    "importe" : 110.0
+  }, {
+    "pedidoId" : 1001,
+    "productoId" : 20,
+    "cantidad" : 3,
+    "precioUnit" : 12.0,
+    "importe" : 36.0
+  }, {
+    "pedidoId" : 1002,
+    "productoId" : 10,
+    "cantidad" : 3,
+    "precioUnit" : 55.0,
+    "importe" : 165.0
+  }, {
+    "pedidoId" : 1003,
+    "productoId" : 20,
+    "cantidad" : 12,
+    "precioUnit" : 12.0,
+    "importe" : 144.0
+  }, {
+    "pedidoId" : 1004,
+    "productoId" : 10,
+    "cantidad" : 1,
+    "precioUnit" : 55.0,
+    "importe" : 55.0
+  }, {
+    "pedidoId" : 1004,
+    "productoId" : 20,
+    "cantidad" : 2,
+    "precioUnit" : 12.0,
+    "importe" : 24.0
+  } ],
+  "comerciales" : [ {
+    "id" : 2,
+    "nombre" : "Marta Vendedora",
+    "comision" : 12.0
+  }, {
+    "id" : 3,
+    "nombre" : "Roberto Ventas",
+    "comision" : 11.5
+  }, {
+    "id" : 4,
+    "nombre" : "Lucía Comercial",
+    "comision" : 14.0
+  } ],
+  "repartidores" : [ {
+    "id" : 2,
+    "nombre" : "Carlos Reparto",
+    "vehiculo" : "Furgoneta"
+  }, {
+    "id" : 3,
+    "nombre" : "Sonia Moto",
+    "vehiculo" : "Scooter Eléctrica"
+  }, {
+    "id" : 4,
+    "nombre" : "David Logística",
+    "vehiculo" : "Camión Frío"
+  } ]
+}
